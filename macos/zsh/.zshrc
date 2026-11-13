@@ -86,7 +86,7 @@ export _ZO_DATA_DIR="$XDG_DATA_HOME/zoxide"
 eval "$(zoxide init --cmd z zsh)"
 
 # ----- Optional toolchains (see scripts/optional/) -----
-for _p in /opt/riscv/bin "$HOME/.local/iverilog-12/bin"; do
+for _p in /opt/riscv/bin /opt/iverilog-12/bin; do
   [ -d "$_p" ] && PATH="$_p:$PATH"
 done
 unset _p

@@ -2,8 +2,10 @@
 # Computer architecture course toolchain (optional, not run by bootstrap.sh).
 #   - GTKWave (waveform viewer), from the randomplum/gtkwave tap
 #   - RISC-V GCC 14.2.0 (riscv32-unknown-elf), extracted to /opt/riscv
-#   - Icarus Verilog 12, extracted to ~/.local/iverilog-12
-# .zshrc adds /opt/riscv/bin and ~/.local/iverilog-12/bin to PATH when they exist.
+#   - Icarus Verilog 12, extracted to /opt/iverilog-12
+#     The build has /opt/iverilog-12 written into bin/iverilog, lib/ivl/*.conf
+#     and bin/iverilog-vpi, so it must stay at that path.
+# .zshrc adds /opt/riscv/bin and /opt/iverilog-12/bin to PATH when they exist.
 set -euo pipefail
 
 release_url="https://github.com/nycu-arclab/ca-devtools/releases/download/apple_darwin_2026"
@@ -49,14 +51,14 @@ install_riscv() {
 }
 
 install_iverilog() {
-  if [ -x "${HOME}/.local/iverilog-12/bin/iverilog" ]; then
-    log "Icarus Verilog 12 already installed in ~/.local/iverilog-12"
+  if [ -x /opt/iverilog-12/bin/iverilog ]; then
+    log "Icarus Verilog 12 already installed in /opt/iverilog-12"
     return
   fi
   log "Downloading ${iverilog_tarball}"
   curl -fL -o "${tmp_dir}/${iverilog_tarball}" "${release_url}/${iverilog_tarball}"
-  mkdir -p "${HOME}/.local"
-  tar -xzf "${tmp_dir}/${iverilog_tarball}" -C "${HOME}/.local"
+  log "Extracting to /opt (needs sudo)"
+  sudo tar -xzf "${tmp_dir}/${iverilog_tarball}" -C /opt
 }
 
 install_gtkwave

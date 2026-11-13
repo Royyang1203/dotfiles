@@ -89,7 +89,7 @@ git clone https://github.com/Royyang1203/dotfiles.git ~/dotfiles
 
 - [ ] `brew bundle --file=~/dotfiles/macos/Brewfile.mas` (needs App Store sign-in).
 - [ ] Only if needed: `brew bundle --file=~/dotfiles/macos/Brewfile.meetings`.
-- [ ] Only if needed: `~/dotfiles/macos/scripts/optional/install-ca-toolchain.sh` (uses `sudo` for `/opt/riscv`).
+- [ ] Only if needed: `~/dotfiles/macos/scripts/optional/install-ca-toolchain.sh` (uses `sudo` for `/opt/riscv` and `/opt/iverilog-12`).
 - [ ] Set the default browser in System Settings.
 
 **Private files** (after `gh auth login`)
