@@ -69,10 +69,28 @@ resolve_fzf_version() {
   fi
 }
 
+fzf_has_zsh() {
+  # .zshrc runs `eval "$(fzf --zsh)"`, which needs fzf 0.48+.
+  # Ubuntu 24.04 apt ships 0.44, which fails with "unknown option: --zsh".
+  "$1" --zsh >/dev/null 2>&1
+}
+
 download_fzf() {
-  if command -v fzf >/dev/null 2>&1; then
-    log "fzf already present: $(command -v fzf)"
+  # Check BIN_DIR first: it comes first in PATH in a login zsh (.zprofile),
+  # but this script may run without it on PATH.
+  if [[ -x "${BIN_DIR}/fzf" ]] && fzf_has_zsh "${BIN_DIR}/fzf"; then
+    log "fzf already present: ${BIN_DIR}/fzf"
     return
+  fi
+
+  local existing
+  existing="$(command -v fzf || true)"
+  if [[ -n "$existing" ]]; then
+    if fzf_has_zsh "$existing"; then
+      log "fzf already present: $existing"
+      return
+    fi
+    log "fzf at $existing is too old for 'fzf --zsh' ($("$existing" --version 2>/dev/null)); installing a newer one to ${BIN_DIR}"
   fi
 
   ensure_arch
