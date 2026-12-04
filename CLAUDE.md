@@ -28,6 +28,7 @@ macos/
     setup-iterm2.sh         Points iTerm2 at macos/iterm2/
     install-ai-tools.sh     Claude Code and Codex, native installers
     setup-configs.sh        Symlinks git, tmux, Claude, Codex configs
+    setup-macos-defaults.sh macOS preferences with `defaults` (Dock auto-hide)
     setup-sshd.sh           SSH server: keys only, no root. Uses sudo. Not in bootstrap
     optional/
       install-ca-toolchain.sh  GTKWave, RISC-V GCC, Icarus Verilog 12 (course tools)
@@ -154,6 +155,7 @@ Open a new iTerm2 window, then check:
 | A config file | The matching folder in `macos/`, plus a `link` line in `setup-configs.sh` | Run `setup-configs.sh` |
 | A Claude skill | `macos/claude/skills/<name>/` | Run `setup-configs.sh` |
 | A Codex skill | `macos/codex/skills/<name>/` | Run `setup-configs.sh` |
+| A macOS preference (`defaults write`) | `macos/scripts/setup-macos-defaults.sh` | Run `setup-macos-defaults.sh` |
 
 ## Never commit
 

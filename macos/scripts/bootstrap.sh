@@ -34,4 +34,7 @@ log "Installing AI tools (Claude Code, Codex)"
 log "Linking app configs"
 "${script_dir}/setup-configs.sh"
 
+log "Setting macOS preferences"
+"${script_dir}/setup-macos-defaults.sh"
+
 log "Bootstrap complete"
