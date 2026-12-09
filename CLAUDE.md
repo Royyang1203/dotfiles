@@ -19,6 +19,7 @@ macos/
   tmux/                 .tmux.conf.local for oh-my-tmux (symlinked)
   claude/               Claude Code settings, output styles, own skills (symlinked)
   codex/                Codex rules and skills (symlinked), starting config.toml (copied)
+  ssh/                  sshd drop-in: keys only, no root (copied to /etc by setup-sshd.sh)
   fonts/                Notes on fonts. Font files live in dotfiles-private.
   scripts/
     bootstrap.sh            Runs the steps below, in order
@@ -27,6 +28,7 @@ macos/
     setup-iterm2.sh         Points iTerm2 at macos/iterm2/
     install-ai-tools.sh     Claude Code and Codex, native installers
     setup-configs.sh        Symlinks git, tmux, Claude, Codex configs
+    setup-sshd.sh           SSH server: keys only, no root. Uses sudo. Not in bootstrap
     optional/
       install-ca-toolchain.sh  GTKWave, RISC-V GCC, Icarus Verilog 12 (course tools)
 ubuntu/                 Ubuntu scripts and zsh config
@@ -45,6 +47,7 @@ config/                 vscode_setting.json (outdated, not used by any script)
   - `~/.codex/config.toml` is copied once, only when it does not exist. Codex writes trusted project paths into it. Those paths contain private folder names.
   - iTerm2 does not use a symlink. It loads `macos/iterm2/` as its custom settings folder and saves changes back there.
   - Claude Code and Codex install with their own installers, not Homebrew, because they update themselves often.
+  - `macos/ssh/sshd_config.d/000-key-only.conf` is copied to `/etc/ssh/sshd_config.d/` with `sudo`, because sshd reads only root-owned files there. The file name starts with `000-` so it sorts before macOS's `100-macos.conf`: sshd keeps the first value it reads. Keep the file without comments; `setup-sshd.sh` compares it byte for byte with the installed copy.
 
 ## New Mac setup
 
@@ -104,7 +107,8 @@ git clone https://github.com/Royyang1203/dotfiles.git ~/dotfiles
   ~/dotfiles-private/setup.sh
   ```
 
-- [ ] SSH keys: `~/.ssh/config` uses `~/.ssh/id_rsa`. Restore it from the password manager, or make a new key and update `IdentityFile`. Add the key to GitHub and to the servers.
+- [ ] SSH key: make a new key on each Mac, `ssh-keygen -t ed25519 -C "royyang@<mac>"`. Do not copy private keys between Macs. Add the `.pub` to GitHub, to `dotfiles-private/ssh/authorized_keys` and to the lab servers (steps in the private repo's `CLAUDE.md`).
+- [ ] SSH server, only if this Mac should accept SSH logins: turn on System Settings > General > Sharing > Remote Login. Check that `~/.ssh/authorized_keys` has your other Macs' keys (the private `setup.sh` adds them). Then run `~/dotfiles/macos/scripts/setup-sshd.sh`. It allows keys only and blocks root. To undo: `sudo rm /etc/ssh/sshd_config.d/000-key-only.conf`.
 - [ ] WireGuard: import the `CGILab-1` to `CGILab-4` tunnels. Get them from the password manager or the lab admin.
 
 **System settings and permissions**
